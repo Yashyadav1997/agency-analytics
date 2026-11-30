@@ -10,8 +10,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from agency_analytics import cli, demo, fee, portfolio, workspace as W  # noqa: E402
-from agency_analytics.core import economics as E  # noqa: E402
-from agency_analytics.core.schema import DataError  # noqa: E402
+from analytics_core import economics as E  # noqa: E402
+from analytics_core.schema import DataError  # noqa: E402
 
 
 def order(oid, cid, d, gross, disc=0.0, cogs=0.0, status="delivered"):

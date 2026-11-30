@@ -11,7 +11,7 @@
 
 ## Shared code
 
-The unit-economics, reconciliation, validation and rendering code in `src/agency_analytics/core/` is copied from `d2c-analytics` (commit 6d79202). Building this product exposed a bug in that code (months with no cost rows reported a CAC of 0), which was fixed there first and copied here. That is the cost of copying: fixes must be carried across by hand. When a third product needs the same functions, extract a small shared package that all three import. Doing it before then would mean designing an interface from one example.
+The engine is the `analytics-core` package, pinned to the commit that is release 0.1.0 (`0b0edcd`); nothing is copied. It was extracted after three products needed the same functions. The extraction was checked by capturing every command's output beforehand and confirming it was byte-identical afterwards. Building this product originally exposed a bug in the shared code (months with no cost rows reported a CAC of 0), which is now fixed once, in the core, with a regression test.
 
 ## Not decided (these belong to the product owner)
 

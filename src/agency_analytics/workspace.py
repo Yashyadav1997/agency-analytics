@@ -14,9 +14,9 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from .core.economics import COST_CATEGORIES, validate_orders
-from .core.reconcile import load_analytics, load_ledger
-from .core.schema import DataError, parse_date, parse_money, parse_month, read_table, require_unique
+from analytics_core.economics import COST_CATEGORIES, validate_orders
+from analytics_core.reconcile import load_analytics, load_ledger
+from analytics_core.schema import DataError, parse_date, parse_money, parse_month, read_table, require_unique
 
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,40}$")
 

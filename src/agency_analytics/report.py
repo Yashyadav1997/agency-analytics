@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from datetime import date
 
-from .core.economics import cohort_curves, monthly_economics, pooled_payback
-from .core.reconcile import reconcile
-from .core.render import render_economics, render_reconciliation
+from analytics_core.economics import cohort_curves, monthly_economics, pooled_payback
+from analytics_core.reconcile import reconcile
+from analytics_core.render import render_economics, render_reconciliation
 from .fee import fee_check
 from .workspace import load_client
 

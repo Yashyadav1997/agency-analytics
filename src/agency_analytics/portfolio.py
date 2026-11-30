@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .core.economics import cohort_curves, monthly_economics, pooled_payback
-from .core.reconcile import reconcile
-from .core.schema import DataError
+from analytics_core.economics import cohort_curves, monthly_economics, pooled_payback
+from analytics_core.reconcile import reconcile
+from analytics_core.schema import DataError
 from .fee import fee_check
 from .workspace import list_clients, load_client
 

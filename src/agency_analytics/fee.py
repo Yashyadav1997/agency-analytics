@@ -14,8 +14,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from collections import defaultdict
 
-from .core.economics import month_from_index, month_index, month_of, net_revenue, gross_profit
-from .core.schema import DataError
+from analytics_core.economics import month_from_index, month_index, month_of, net_revenue, gross_profit
+from analytics_core.schema import DataError
 
 
 @dataclass

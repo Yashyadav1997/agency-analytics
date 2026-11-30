@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .core import demo as core_demo
+from analytics_core import demo as core_demo
 
 CLIENTS = [
     # slug, name, seed, new customers per month, client.json settings. Fees are scaled to each invented client's revenue.

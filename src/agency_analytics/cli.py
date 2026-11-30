@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
-from .core.schema import DataError
+from analytics_core.schema import DataError
 from .demo import create
 from .fee import fee_check
 from .portfolio import analyse, render_portfolio, run_portfolio

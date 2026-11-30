@@ -8,11 +8,11 @@ Per-client profit, reconciliation and fee-viability checks for agencies that ser
 
 It runs locally on files you give it. It makes no network calls and sends nothing anywhere.
 
-> **Status: version 0.1, early.** Tested on seeded, invented data only (25 automated tests, two of which were confirmed to fail when the code is deliberately broken). It has not been run on a real agency's client files. The engine for unit economics and reconciliation is copied from the sister repository `d2c-analytics` (see `docs/design-notes.md`).
+> **Status: version 0.1, early.** Tested on seeded, invented data only (25 automated tests here, two of which were confirmed to fail when the code is deliberately broken, plus the 30 in `analytics-core`). It has not been run on a real agency's client files. The engine for unit economics and reconciliation comes from the shared package [analytics-core](https://github.com/Yashyadav1997/analytics-core) (see `docs/design-notes.md`).
 
 ## Try it
 
-Python 3.10 or later, no dependencies.
+Python 3.10 or later. The only dependency is `analytics-core`, which `pip install .` fetches from its git repository (while that repository is private, git needs credentials with access to it).
 
 ```bash
 pip install .                    # or run in place: PYTHONPATH=src python -m agency_analytics ...
@@ -88,12 +88,12 @@ Defaults for triage, not benchmarks: a reconciliation gap beyond ±5% or one tha
 - **No attribution or incrementality.** It does not say which channel caused sales or what your work achieved. The fee check says what an engagement must achieve to pay for itself, not whether it will.
 - **Gross profit only, one currency per client, monthly granularity.**
 - **Invented demo.** In the demo every client's acquisition cost exceeds its gross profit per customer, which is a property of the invented data.
-- **The vendored core** may drift from `d2c-analytics` until a shared package exists. The header of each file in `src/agency_analytics/core/` records the commit it was copied from.
+- **A fix in the shared engine only reaches this tool when it adopts the new `analytics-core` tag.** The pinned version is in `pyproject.toml`.
 
 ## Development
 
 ```bash
-PYTHONPATH=src python -m unittest discover -s tests
+PYTHONPATH=src:../analytics-core/src python -m unittest discover -s tests
 ```
 
 No licence has been chosen yet; until one is added, all rights are reserved.
