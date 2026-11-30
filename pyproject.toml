@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agency-analytics"
+version = "0.1.0"
+description = "Per-client profit, reconciliation and fee-viability checks for agencies, from CSV exports"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+agency-analytics = "agency_analytics.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
